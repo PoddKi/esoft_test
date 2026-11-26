@@ -1,0 +1,339 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(to bottom, #85c1e9 0%, #d6eaf8 65%, #ebf5fb 100%);
+  overflow-x: hidden;
+}
+
+/* Сцена с небом, прижимающая объекты к земле */
+.scene {
+  position: relative;
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  padding: 60px 20px 0;
+  overflow: hidden;
+}
+
+/* Земля */
+.ground {
+  position: relative;
+  height: 22vh;
+  min-height: 100px;
+  background: linear-gradient(to bottom, #58d68d 0%, #2ecc71 100%);
+  border-top: 4px solid #28b463;
+  z-index: 4;
+}
+
+/* Солнце */
+.sun {
+  position: absolute;
+  top: 48px;
+  left: 10%;
+  width: 76px;
+  height: 76px;
+  background-color: #f9e79f;
+  border-radius: 50%;
+  box-shadow: 0 0 35px 14px rgba(249, 231, 159, 0.75);
+  z-index: 1;
+}
+
+/* Облака */
+.cloud {
+  position: absolute;
+  width: 110px;
+  height: 36px;
+  background-color: #ffffff;
+  border-radius: 36px;
+  opacity: 0.92;
+  z-index: 1;
+  animation: drift 24s ease-in-out infinite alternate;
+}
+
+.cloud::before,
+.cloud::after {
+  content: "";
+  position: absolute;
+  background-color: #ffffff;
+  border-radius: 50%;
+}
+
+.cloud::before {
+  width: 52px;
+  height: 52px;
+  top: -24px;
+  left: 18px;
+}
+
+.cloud::after {
+  width: 38px;
+  height: 38px;
+  top: -15px;
+  right: 18px;
+}
+
+.cloud-1 {
+  top: 75px;
+  left: 24%;
+}
+
+.cloud-2 {
+  top: 52px;
+  right: 16%;
+  transform: scale(0.85);
+  animation-duration: 30s;
+}
+
+@keyframes drift {
+  from {
+    transform: translateX(-18px);
+  }
+  to {
+    transform: translateX(18px);
+  }
+}
+
+/* Холмы на горизонте */
+.hill {
+  position: absolute;
+  bottom: -55px;
+  border-radius: 50% 50% 0 0;
+  z-index: 2;
+}
+
+.hill-1 {
+  left: -8%;
+  width: 58%;
+  height: 155px;
+  background-color: #a9dfbf;
+}
+
+.hill-2 {
+  right: -8%;
+  width: 62%;
+  height: 185px;
+  background-color: #7dcea0;
+}
+
+/* Общий контейнер переднего плана */
+.yard {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 28px;
+  z-index: 3;
+}
+
+/* Дерево */
+.tree {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.crown {
+  position: relative;
+  width: 78px;
+  height: 78px;
+  background-color: #27ae60;
+  border-radius: 50%;
+  margin-bottom: -10px;
+}
+
+.crown::before,
+.crown::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+}
+
+.crown::before {
+  width: 54px;
+  height: 54px;
+  top: 16px;
+  left: -20px;
+  background-color: #229954;
+}
+
+.crown::after {
+  width: 54px;
+  height: 54px;
+  top: 16px;
+  right: -20px;
+  background-color: #2ecc71;
+}
+
+.trunk {
+  width: 16px;
+  height: 54px;
+  background-color: #6e2c00;
+}
+
+/* Куст справа от дома */
+.bush {
+  position: relative;
+  width: 56px;
+  height: 34px;
+  background-color: #229954;
+  border-radius: 34px 34px 4px 4px;
+}
+
+.bush::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: -16px;
+  width: 34px;
+  height: 24px;
+  background-color: #27ae60;
+  border-radius: 24px 24px 4px 4px;
+}
+
+/* Основной контейнер дома */
+.house {
+  position: relative;
+  width: 320px;
+}
+
+/* Дымоходная труба */
+.chimney {
+  position: absolute;
+  top: 20px;
+  right: 65px;
+  width: 36px;
+  height: 70px;
+  background-color: #6e2c00;
+  z-index: 1;
+}
+
+.chimney::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: -4px;
+  width: 44px;
+  height: 8px;
+  background-color: #512e0e;
+  border-radius: 2px;
+}
+
+/* Дымок из трубы */
+.smoke {
+  position: absolute;
+  top: -22px;
+  left: 10px;
+  width: 14px;
+  height: 14px;
+  background-color: rgba(255, 255, 255, 0.75);
+  border-radius: 50%;
+  box-shadow: 8px -14px 0 3px rgba(255, 255, 255, 0.55),
+              2px -30px 0 6px rgba(255, 255, 255, 0.35);
+  animation: smokeRise 3s ease-in-out infinite alternate;
+}
+
+@keyframes smokeRise {
+  from {
+    transform: translateY(0) scale(0.95);
+  }
+  to {
+    transform: translateY(-6px) scale(1.05);
+  }
+}
+
+/* Треугольная крыша */
+.roof {
+  position: relative;
+  width: 0;
+  height: 0;
+  border-left: 160px solid transparent;
+  border-right: 160px solid transparent;
+  border-bottom: 120px solid #b03a2e;
+  z-index: 2;
+}
+
+/* Прямоугольное основание дома */
+.base {
+  position: relative;
+  width: 280px;
+  height: 190px;
+  margin: 0 auto;
+  background-color: #f5cba7;
+  box-shadow: inset 0 8px 12px rgba(0, 0, 0, 0.1);
+  z-index: 2;
+}
+
+/* Круглое окно */
+.window {
+  position: absolute;
+  top: 42px;
+  left: 38px;
+  width: 74px;
+  height: 74px;
+  background-color: #85c1e9;
+  border: 5px solid #6e2c00;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.window::before,
+.window::after {
+  content: "";
+  position: absolute;
+  background-color: #6e2c00;
+}
+
+.window::before {
+  top: 0;
+  left: 50%;
+  width: 4px;
+  height: 100%;
+  transform: translateX(-50%);
+}
+
+.window::after {
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  transform: translateY(-50%);
+}
+
+/* Дверь */
+.door {
+  position: absolute;
+  bottom: 0;
+  right: 42px;
+  width: 66px;
+  height: 118px;
+  background-color: #784212;
+  border: 4px solid #512e0e;
+  border-bottom: none;
+  border-radius: 6px 6px 0 0;
+}
+
+.door::after {
+  content: "";
+  position: absolute;
+  top: 55%;
+  right: 10px;
+  width: 8px;
+  height: 8px;
+  background-color: #f4d03f;
+  border-radius: 50%;
+}
+
+/* Адаптация для узких экранов */
+@media (max-width: 560px) {
+  .tree,
+  .bush {
+    display: none;
+  }
+}
